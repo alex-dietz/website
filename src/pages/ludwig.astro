@@ -1,8 +1,10 @@
 ---
-// Placeholder: the QR code already points here. Swap the body for the video once it is ready;
-// keep the path (/ludwig) unchanged so printed codes keep working.
+// The QR code points here: keep the path (/ludwig) unchanged so printed codes keep working.
 import '../styles/global.css';
 import { site } from '../data/site';
+
+const videoSrc =
+  'https://player.vimeo.com/video/1252916036?context=Vimeo%5CController%5CApi%5CResources%5CVideoController.&h=bcb212092e&s=ad0d907791173c2d72501fa513749f6e4f795042_1796578993';
 ---
 
 <html lang="en">
@@ -13,14 +15,44 @@ import { site } from '../data/site';
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://player.vimeo.com" />
   </head>
 
   <body>
     <main class="page">
       <header class="header">
         <h1 class="name">Ludwig</h1>
-        <p class="intro">The video will be here soon. Check back shortly.</p>
       </header>
+
+      <div class="video">
+        <iframe
+          src={videoSrc}
+          width="640"
+          height="564"
+          title="Ludwig"
+          frameborder="0"
+          allow="autoplay; fullscreen"
+          allowfullscreen></iframe>
+      </div>
     </main>
   </body>
 </html>
+
+<style>
+  .video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 640 / 564;
+    background: var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
